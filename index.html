@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green India Certificate App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+        
+        #certificate-container {
+            display: none;
+        }
+
+        .certificate-card {
+            background: #fff;
+            border: 8px solid #000;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 1.5rem;
+            text-align: center;
+        }
+
+        .form-card {
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .certificate-heading {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #10b981;
+        }
+        
+        canvas {
+            border: 2px solid #34d399;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-radius: 0.75rem;
+        }
+         .banner {
+            width: 100vw;
+            height: 35vh;
+            border-radius: 0.70rem;
+            margin-bottom: 3vh;
+            
+        }
+        .animate-bounce-in {
+            animation: bounce-in 1s ease-out;
+        }
+        @media screen and (max-width: 640px) {
+
+            .banner {
+                visibility: hidden;
+                width: 100%;
+                height: auto;
+                
+            }
+            .mobile-banner {
+                background-image: url(MobileBanner.png);
+                background-position: center;
+                height: 18vh;
+                width: 67vw;
+                border-radius: 2vw;
+                background-size: cover;
+                margin-right: 30vw;
+                margin-bottom: 2vh;
+            }
+
+            
+        }
+        @keyframes bounce-in {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-emerald-100">
+
+    <!-- Main Container -->
+    <div class="container mx-auto p-4">
+
+        <!-- Form Section -->
+        <div id="form-container" class="form-card transition-all duration-500 transform scale-100 opacity-100">
+            <!-- Banner Image -->
+            <div class="text-center  mobile-banner web-banner">
+                <img src="Banner.png" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/900x200/86efac/047857?text=Green+India+Banner';" 
+                     alt="Green India Banner" class="banner">
+            </div>
+
+            <h1 id="form-title" class="text-3xl sm:text-4xl font-bold text-center text-green-700 mb-6">Your Contribution to a Greener India</h1>
+            
+            <!-- Language Dropdown -->
+            <div class="flex justify-end mb-6">
+                <select id="language-select" class="rounded-lg p-2 border-2 border-green-300 focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                </select>
+            </div>
+
+            <!-- Form -->
+            <form id="contribution-form" class="space-y-8">
+                
+                <!-- Section 1: Basic Information -->
+                <div class="mb-8">
+                    <h2 id="section1-title" class="text-2xl font-bold text-green-600 mb-4">Section 1: Basic Information</h2>
+                    <div class="space-y-6">
+                        <!-- Name Input -->
+                        <div>
+                            <p id="name-label" class="block text-xl font-bold text-gray-700 mb-2">Your Name</p>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300">
+                        </div>
+
+                        <!-- Age Group -->
+                        <div>
+                            <p id="age-group-label" class="block text-xl font-bold text-gray-700 mb-2">Age Group</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="age-group" value="under-18" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="age-under18" class="text-gray-700 select-none">Under 18</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="age-group" value="18-25" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="age-18-25" class="text-gray-700 select-none">18–25</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="age-group" value="26-40" class="h-4 w-4 text-green-600 focus:ring-ring-green-500">
+                                    <span id="age-26-40" class="text-gray-700 select-none">26–40</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="age-group" value="41-60" class="h-4 w-4 text-green-600 focus:ring-ring-green-500">
+                                    <span id="age-41-60" class="text-gray-700 select-none">41–60</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="age-group" value="above-60" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="age-above60" class="text-gray-700 select-none">Above 60</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Household size -->
+                        <div>
+                            <p id="household-label" class="block text-xl font-bold text-gray-700 mb-2">Household size:</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="household-size" value="1-2" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="household-1-2" class="text-gray-700 select-none">1–2</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="household-size" value="3-5" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="household-3-5" class="text-gray-700 select-none">3–5</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="household-size" value="6-or-more" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="household-6-plus" class="text-gray-700 select-none">6 or more</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-t-2 border-green-200">
+
+                <!-- Section 2: Current Waste Management -->
+                <div class="mb-8">
+                    <h2 id="section2-title" class="text-2xl font-bold text-green-600 mb-4">Section 2: Current Waste Management</h2>
+                    <div class="space-y-6">
+                        <!-- Disposal Frequency -->
+                        <div>
+                            <p id="disposal-freq-label" class="block text-xl font-bold text-gray-700 mb-2">How often do you dispose of household waste?</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="disposal-frequency" value="once-day" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="freq-once-day" class="text-gray-700 select-none">Once a day</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="disposal-frequency" value="2-3-day" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="freq-2-3-day" class="text-gray-700 select-none">2–3 times a day</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="disposal-frequency" value="more-3-day" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="freq-more-3-day" class="text-gray-700 select-none">More than 3 times a day</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Waste Segregation -->
+                        <div>
+                            <p id="segregation-label" class="block text-xl font-bold text-gray-700 mb-2">Do you segregate your waste into dry and wet waste?</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="segregation" value="yes-always" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="seg-yes" class="text-gray-700 select-none">Yes, always</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="segregation" value="sometimes" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="seg-sometimes" class="text-gray-700 select-none">Sometimes</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="segregation" value="no" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="seg-no" class="text-gray-700 select-none">No</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Satisfaction -->
+                        <div>
+                            <p id="satisfaction-label" class="block text-xl font-bold text-gray-700 mb-2">How satisfied are you with the current waste disposal facilities in your locality?</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="satisfaction" value="very-satisfied" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="sat-very" class="text-gray-700 select-none">Very satisfied</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="satisfaction" value="satisfied" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="sat-satisfied" class="text-gray-700 select-none">Satisfied</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="satisfaction" value="neutral" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="sat-neutral" class="text-gray-700 select-none">Neutral</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="satisfaction" value="dissatisfied" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="sat-dissatisfied" class="text-gray-700 select-none">Dissatisfied</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="satisfaction" value="very-dissatisfied" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="sat-very-dissatisfied" class="text-gray-700 select-none">Very dissatisfied</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Dustbin Problems -->
+                        <div>
+                            <p id="problems-label" class="block text-xl font-bold text-gray-700 mb-2">What problems do you face with current dustbins? (Select all that apply)</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="dustbin-problems" value="overflowing" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="prob-overflowing" class="text-gray-700 select-none">Overflowing waste</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="dustbin-problems" value="unpleasant-odor" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="prob-odor" class="text-gray-700 select-none">Unpleasant odor</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="dustbin-problems" value="not-accessible" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="prob-not-accessible" class="text-gray-700 select-none">Dustbin not easily accessible</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="dustbin-problems" value="no-segregation" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="prob-no-segregation" class="text-gray-700 select-none">No segregation</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" id="prob-other-checkbox" name="dustbin-problems" value="other" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="prob-other" class="text-gray-700 select-none">Other (please specify)</span>
+                                </label>
+                                <input type="text" id="prob-other-text" placeholder="Specify other problems" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300 disabled:bg-gray-100 disabled:cursor-not-allowed">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-t-2 border-green-200">
+
+                <!-- Section 3: Smart Dustbin Awareness & Acceptance -->
+                <div class="mb-8">
+                    <h2 id="section3-title" class="text-2xl font-bold text-green-600 mb-4">Section 3: Smart Dustbin Awareness & Acceptance</h2>
+                    <div class="space-y-6">
+                        <!-- Smart Dustbin Awareness -->
+                        <div>
+                            <p id="awareness-label" class="block text-xl font-bold text-gray-700 mb-2">Have you heard of smart dustbins that can automatically segregate waste?</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="smart-dustbin-awareness" value="yes" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="awareness-yes" class="text-gray-700 select-none">Yes</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="smart-dustbin-awareness" value="no" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="awareness-no" class="text-gray-700 select-none">No</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Smart Dustbin Usage -->
+                        <div>
+                            <p id="usage-label" class="block text-xl font-bold text-gray-700 mb-2">Would you like to use a smart dustbin that automatically separates waste?</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="smart-dustbin-usage" value="yes" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="usage-yes" class="text-gray-700 select-none">Yes</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="smart-dustbin-usage" value="maybe" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="usage-maybe" class="text-gray-700 select-none">Maybe</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="smart-dustbin-usage" value="no" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="usage-no" class="text-gray-700 select-none">No</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Smart Dustbin Features -->
+                        <div>
+                            <p id="features-label" class="block text-xl font-bold text-gray-700 mb-2">Which feature would you find most useful in a smart dustbin? (Select all that apply)</p>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="smart-features" value="automatic-lid" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="feature-lid" class="text-gray-700 select-none">Automatic lid opening</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="smart-features" value="segregation" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="feature-segregation" class="text-gray-700 select-none">Wet and dry waste segregation</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="smart-features" value="notification" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="feature-notification" class="text-gray-700 select-none">Full-bin notification</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="smart-features" value="odor-control" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="feature-odor" class="text-gray-700 select-none">Odor control</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" name="smart-features" value="compaction" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="feature-compaction" class="text-gray-700 select-none">Compaction of waste</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox" id="feature-other-checkbox" name="smart-features" value="other" class="h-5 w-5 text-green-600 rounded focus:ring-green-500">
+                                    <span id="feature-other" class="text-gray-700 select-none">Other (please specify)</span>
+                                </label>
+                                <input type="text" id="feature-other-text" placeholder="Specify other features" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300 disabled:bg-gray-100 disabled:cursor-not-allowed">
+                            </div>
+                        </div>
+
+                        <!-- New Conditional Question -->
+                        <div id="conditional-question" class="mb-8">
+                            <p id="conditional-question-label" class="block text-xl font-bold text-gray-700 mb-2">If we sell our smart bin for ₹2000–₹3000, would you buy it?</p>
+                            <div class="flex flex-wrap gap-4 mb-4">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="purchase-price-range" value="yes" class="h-4 w-4 text-green-600 focus:ring-green-500" required>
+                                    <span id="purchase-yes" class="text-gray-700 select-none">Yes</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="purchase-price-range" value="no" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="purchase-no" class="text-gray-700 select-none">No</span>
+                                </label>
+                            </div>
+                            <!-- Textarea for "No" response -->
+                            <div id="purchase-reason-container" class="space-y-2 hidden">
+                                <p id="purchase-reason-label" class="block text-gray-700">Please tell us why not and what price you would consider.</p>
+                                <textarea id="purchase-reason-text" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Willingness to Pay -->
+                        <div>
+                            <p id="willingness-label" class="block text-xl font-bold text-gray-700 mb-2">How much would you be willing to pay for a smart dustbin?</p>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="willingness-pay" value="500-1000" class="h-4 w-4 text-green-600 focus:ring-green-500" required>
+                                    <span id="pay-500-1000" class="text-gray-700 select-none">₹500–₹1000</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="willingness-pay" value="1000-2000" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="pay-1000-2000" class="text-gray-700 select-none">₹1000–₹2000</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="willingness-pay" value="2000-3000" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="pay-2000-3000" class="text-gray-700 select-none">₹2000–₹3000</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="willingness-pay" value="3000-plus" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                                    <span id="pay-3000-plus" class="text-gray-700 select-none">₹3000+</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Suggestions -->
+                        <div>
+                            <p id="suggestions-label" class="block text-xl font-bold text-gray-700 mb-2">Any suggestions or expectations from a smart dustbin? (Open text)</p>
+                            <textarea id="suggestions" name="suggestions" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 transition duration-300"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn" class="w-full py-3 mt-4 text-white font-semibold bg-green-600 rounded-lg shadow-md hover:bg-green-700 transition duration-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">Generate Certificate</button>
+            </form>
+        </div>
+
+        <!-- Certificate Section -->
+        <div id="certificate-container" class="transition-all duration-500 transform scale-0 opacity-0 relative p-4">
+            <div class="certificate-card">
+                <canvas id="certificate-canvas" class="w-full"></canvas>
+                <div class="mt-8 flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button id="download-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition duration-300">Download Certificate</button>
+                    <button id="back-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-6 rounded-lg shadow-lg transition duration-300">Go Back</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const formContainer = document.getElementById('form-container');
+            const certificateContainer = document.getElementById('certificate-container');
+            const form = document.getElementById('contribution-form');
+            const nameInput = document.getElementById('name');
+            const languageSelect = document.getElementById('language-select');
+            const certificateCanvas = document.getElementById('certificate-canvas');
+            const downloadBtn = document.getElementById('download-btn');
+            const backBtn = document.getElementById('back-btn');
+            const ctx = certificateCanvas.getContext('2d');
+            const otherProblemCheckbox = document.getElementById('prob-other-checkbox');
+            const otherProblemText = document.getElementById('prob-other-text');
+            const otherFeatureCheckbox = document.getElementById('feature-other-checkbox');
+            const otherFeatureText = document.getElementById('feature-other-text');
+            const purchaseRadioButtons = document.querySelectorAll('input[name="purchase-price-range"]');
+            const purchaseReasonContainer = document.getElementById('purchase-reason-container');
+
+            // Initial state for "Other" text fields
+            otherProblemText.disabled = true;
+            otherFeatureText.disabled = true;
+
+            // Event listeners to enable/disable "Other" text fields
+            otherProblemCheckbox.addEventListener('change', (e) => {
+                otherProblemText.disabled = !e.target.checked;
+            });
+            otherFeatureCheckbox.addEventListener('change', (e) => {
+                otherFeatureText.disabled = !e.target.checked;
+            });
+            
+            // Event listeners for the new conditional question
+            purchaseRadioButtons.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    if (e.target.value === 'no') {
+                        purchaseReasonContainer.classList.remove('hidden');
+                    } else {
+                        purchaseReasonContainer.classList.add('hidden');
+                        document.getElementById('purchase-reason-text').value = '';
+                    }
+                });
+            });
+
+            const translations = {
+                en: {
+                    formTitle: "Your Contribution to a Greener India",
+                    section1Title: "Section 1: Basic Information",
+                    section2Title: "Section 2: Current Waste Management",
+                    section3Title: "Section 3: Smart Dustbin Awareness & Acceptance",
+                    nameLabel: "Your Name",
+                    ageGroupLabel: "Age Group",
+                    ageUnder18: "Under 18",
+                    age18_25: "18–25",
+                    age26_40: "26–40",
+                    age41_60: "41–60",
+                    ageAbove60: "Above 60",
+                    householdLabel: "Household size:",
+                    household1_2: "1–2",
+                    household3_5: "3–5",
+                    household6_plus: "6 or more",
+                    disposalFreqLabel: "How often do you dispose of household waste?",
+                    freqOnceDay: "Once a day",
+                    freq2_3Day: "2–3 times a day",
+                    freqMore3Day: "More than 3 times a day",
+                    segregationLabel: "Do you segregate your waste into dry and wet waste?",
+                    segYes: "Yes, always",
+                    segSometimes: "Sometimes",
+                    segNo: "No",
+                    satisfactionLabel: "How satisfied are you with the current waste disposal facilities in your locality?",
+                    satVery: "Very satisfied",
+                    satSatisfied: "Satisfied",
+                    satNeutral: "Neutral",
+                    satDissatisfied: "Dissatisfied",
+                    satVeryDissatisfied: "Very dissatisfied",
+                    problemsLabel: "What problems do you face with current dustbins? (Select all that apply)",
+                    probOverflowing: "Overflowing waste",
+                    probOdor: "Unpleasant odor",
+                    probNotAccessible: "Dustbin not easily accessible",
+                    probNoSegregation: "No segregation",
+                    probOther: "Other (please specify)",
+                    awarenessLabel: "Have you heard of smart dustbins that can automatically segregate waste?",
+                    awarenessYes: "Yes",
+                    awarenessNo: "No",
+                    usageLabel: "Would you like to use a smart dustbin that automatically separates waste?",
+                    usageYes: "Yes",
+                    usageMaybe: "Maybe",
+                    usageNo: "No",
+                    featuresLabel: "Which feature would you find most useful in a smart dustbin? (Select all that apply)",
+                    featureLid: "Automatic lid opening",
+                    featureSegregation: "Wet and dry waste segregation",
+                    featureNotification: "Full-bin notification",
+                    featureOdor: "Odor control",
+                    featureCompaction: "Compaction of waste",
+                    featureOther: "Other (please specify)",
+                    willingnessLabel: "How much would you be willing to pay for a smart dustbin?",
+                    pay500_1000: "₹500–₹1000",
+                    pay1000_2000: "₹1000–₹2000",
+                    pay2000_3000: "₹2000–₹3000",
+                    pay3000_plus: "₹3000+",
+                    suggestionsLabel: "Any suggestions or expectations from a smart dustbin? (Open text)",
+                    submitBtn: "Generate Certificate",
+                    conditionalQuestionLabel: "If we sell our smart bin for ₹2000–₹3000, would you buy it?",
+                    purchaseYes: "Yes",
+                    purchaseNo: "No",
+                    purchaseReasonLabel: "Please tell us why not and what price you would consider.",
+                    certificateTitle: "Certificate of Appreciation",
+                    certificateText: "This certificate is proudly presented to",
+                    certificateSeal: "For your contribution to a Greener India",
+                    downloadBtn: "Download Certificate",
+                    backBtn: "Go Back",
+                },
+                hi: {
+                    formTitle: "हरित भारत के लिए आपका योगदान",
+                    section1Title: "अनुभाग 1: बुनियादी जानकारी",
+                    section2Title: "अनुभाग 2: वर्तमान अपशिष्ट प्रबंधन",
+                    section3Title: "अनुभाग 3: स्मार्ट डस्टबिन जागरूकता और स्वीकृति",
+                    nameLabel: "आपका नाम",
+                    ageGroupLabel: "आयु वर्ग",
+                    ageUnder18: "18 से कम",
+                    age18_25: "18-25",
+                    age26_40: "26-40",
+                    age41_60: "41-60",
+                    ageAbove60: "60 से अधिक",
+                    householdLabel: "परिवार का आकार:",
+                    household1_2: "1-2",
+                    household3_5: "3-5",
+                    household6_plus: "6 या अधिक",
+                    disposalFreqLabel: "आप घरेलू कचरे का निपटान कितनी बार करते हैं?",
+                    freqOnceDay: "दिन में एक बार",
+                    freq2_3Day: "दिन में 2–3 बार",
+                    freqMore3Day: "दिन में 3 बार से अधिक",
+                    segregationLabel: "क्या आप अपने कचरे को सूखे और गीले कचरे में अलग करते हैं?",
+                    segYes: "हाँ, हमेशा",
+                    segSometimes: "कभी-कभी",
+                    segNo: "नहीं",
+                    satisfactionLabel: "आप अपने इलाके में वर्तमान कचरा निपटान सुविधाओं से कितने संतुष्ट हैं?",
+                    satVery: "बहुत संतुष्ट",
+                    satSatisfied: "संतुष्ट",
+                    satNeutral: "तटस्थ",
+                    satDissatisfied: "असंतुष्ट",
+                    satVeryDissatisfied: "बहुत असंतुष्ट",
+                    problemsLabel: "आपको वर्तमान डस्टबिन से क्या समस्याएं आती हैं? (सभी लागू होने वाले चुनें)",
+                    probOverflowing: "कचरा छलकना",
+                    probOdor: "अप्रिय गंध",
+                    probNotAccessible: "डस्टबिन आसानी से उपलब्ध नहीं",
+                    probNoSegregation: "पृथक्करण नहीं",
+                    probOther: "अन्य (कृपया बताएं)",
+                    awarenessLabel: "क्या आपने स्मार्ट डस्टबिन के बारे में सुना है जो कचरे को स्वचालित रूप से अलग कर सकते हैं?",
+                    awarenessYes: "हाँ",
+                    awarenessNo: "नहीं",
+                    usageLabel: "क्या आप एक स्मार्ट डस्टबिन का उपयोग करना चाहेंगे जो कचरे को स्वचालित रूप से अलग करता है?",
+                    usageYes: "हाँ",
+                    usageMaybe: "हो सकता है",
+                    usageNo: "नहीं",
+                    featuresLabel: "एक स्मार्ट डस्टबिन में आपको कौन सी सुविधा सबसे उपयोगी लगेगी? (सभी लागू होने वाले चुनें)",
+                    featureLid: "स्वचालित ढक्कन खोलना",
+                    featureSegregation: "गीले और सूखे कचरे का पृथक्करण",
+                    featureNotification: "पूर्ण-बिन सूचना",
+                    featureOdor: "गंध नियंत्रण",
+                    featureCompaction: "कचरे का संपीड़न",
+                    featureOther: "अन्य (कृपया बताएं)",
+                    willingnessLabel: "आप एक स्मार्ट डस्टबिन के लिए कितना भुगतान करने को तैयार होंगे?",
+                    pay500_1000: "₹500–₹1000",
+                    pay1000_2000: "₹1000–₹2000",
+                    pay2000_3000: "₹2000–₹3000",
+                    pay3000_plus: "₹3000+",
+                    suggestionsLabel: "एक स्मार्ट डस्टबिन से कोई सुझाव या अपेक्षाएं? (खुला पाठ)",
+                    submitBtn: "प्रमाण पत्र बनाएं",
+                    conditionalQuestionLabel: "यदि हम ₹2000–₹3000 में स्मार्ट बिन बेचते हैं, तो क्या आप इसे खरीदेंगे?",
+                    purchaseYes: "हाँ",
+                    purchaseNo: "नहीं",
+                    purchaseReasonLabel: "कृपया हमें बताएं कि क्यों नहीं और आप किस कीमत पर विचार करेंगे।",
+                    certificateTitle: "प्रशंसा पत्र",
+                    certificateText: "यह प्रमाण पत्र गर्व से प्रदान किया जाता है",
+                    certificateSeal: "आपके हरित भारत के योगदान के लिए",
+                    downloadBtn: "प्रमाण पत्र डाउनलोड करें",
+                    backBtn: "वापस जाएँ",
+                }
+            };
+
+            const updateLanguage = (lang) => {
+                const textElements = {
+                    formTitle: 'form-title',
+                    section1Title: 'section1-title',
+                    section2Title: 'section2-title',
+                    section3Title: 'section3-title',
+                    nameLabel: 'name-label',
+                    ageGroupLabel: 'age-group-label',
+                    ageUnder18: 'age-under18',
+                    age18_25: 'age-18-25',
+                    age26_40: 'age-26-40',
+                    age41_60: 'age-41-60',
+                    ageAbove60: 'age-above60',
+                    householdLabel: 'household-label',
+                    household1_2: 'household-1-2',
+                    household3_5: 'household-3-5',
+                    household6_plus: 'household-6-plus',
+                    disposalFreqLabel: 'disposal-freq-label',
+                    freqOnceDay: 'freq-once-day',
+                    freq2_3Day: 'freq-2-3-day',
+                    freqMore3Day: 'freq-more-3-day',
+                    segregationLabel: 'segregation-label',
+                    segYes: 'seg-yes',
+                    segSometimes: 'seg-sometimes',
+                    segNo: 'seg-no',
+                    satisfactionLabel: 'satisfaction-label',
+                    satVery: 'sat-very',
+                    satSatisfied: 'sat-satisfied',
+                    satNeutral: 'sat-neutral',
+                    satDissatisfied: 'sat-dissatisfied',
+                    satVeryDissatisfied: 'sat-very-dissatisfied',
+                    problemsLabel: 'problems-label',
+                    probOverflowing: 'prob-overflowing',
+                    probOdor: 'prob-odor',
+                    probNotAccessible: 'prob-not-accessible',
+                    probNoSegregation: 'prob-no-segregation',
+                    probOther: 'prob-other',
+                    awarenessLabel: 'awareness-label',
+                    awarenessYes: 'awareness-yes',
+                    awarenessNo: 'awareness-no',
+                    usageLabel: 'usage-label',
+                    usageYes: 'usage-yes',
+                    usageMaybe: 'usage-maybe',
+                    usageNo: 'usage-no',
+                    featuresLabel: 'features-label',
+                    featureLid: 'feature-lid',
+                    featureSegregation: 'feature-segregation',
+                    featureNotification: 'feature-notification',
+                    featureOdor: 'feature-odor',
+                    featureCompaction: 'feature-compaction',
+                    featureOther: 'feature-other',
+                    willingnessLabel: 'willingness-label',
+                    pay500_1000: 'pay-500-1000',
+                    pay1000_2000: 'pay-1000-2000',
+                    pay2000_3000: 'pay-2000-3000',
+                    pay3000_plus: 'pay-3000-plus',
+                    suggestionsLabel: 'suggestions-label',
+                    submitBtn: 'submit-btn',
+                    conditionalQuestionLabel: 'conditional-question-label',
+                    purchaseYes: 'purchase-yes',
+                    purchaseNo: 'purchase-no',
+                    purchaseReasonLabel: 'purchase-reason-label',
+                    downloadBtn: 'download-btn',
+                    backBtn: 'back-btn',
+                };
+                for (const key in textElements) {
+                    const element = document.getElementById(textElements[key]);
+                    if (element) {
+                        element.innerText = translations[lang][key];
+                    }
+                }
+            };
+
+            const validateForm = () => {
+                // Check if all required radio button groups are selected
+                const radioGroups = ['age-group', 'household-size', 'disposal-frequency', 'segregation', 'satisfaction', 'smart-dustbin-awareness', 'smart-dustbin-usage', 'purchase-price-range', 'willingness-pay'];
+                for (const group of radioGroups) {
+                    const radios = document.querySelectorAll(`input[name="${group}"]`);
+                    const isChecked = Array.from(radios).some(radio => radio.checked);
+                    if (!isChecked) {
+                        return false;
+                    }
+                }
+
+                // Check "Other" text fields if their corresponding checkboxes are checked
+                const problemsOtherChecked = document.getElementById('prob-other-checkbox').checked;
+                const problemsOtherText = document.getElementById('prob-other-text').value.trim();
+                if (problemsOtherChecked && problemsOtherText === '') {
+                    return false;
+                }
+
+                const featuresOtherChecked = document.getElementById('feature-other-checkbox').checked;
+                const featuresOtherText = document.getElementById('feature-other-text').value.trim();
+                if (featuresOtherChecked && featuresOtherText === '') {
+                    return false;
+                }
+                
+                // Check conditional textarea if "no" is selected for purchase
+                const purchaseNoSelected = document.querySelector('input[name="purchase-price-range"][value="no"]').checked;
+                const purchaseReasonText = document.getElementById('purchase-reason-text').value.trim();
+                if (purchaseNoSelected && purchaseReasonText === '') {
+                    return false;
+                }
+                
+                // Check if name is filled
+                if (nameInput.value.trim() === '') {
+                    return false;
+                }
+
+                return true;
+            };
+
+            languageSelect.addEventListener('change', (e) => {
+                updateLanguage(e.target.value);
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userName = nameInput.value;
+                
+                if (!validateForm()) {
+                    const messageBox = document.createElement('div');
+                    messageBox.className = "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg z-50 transition-all duration-300 shadow-lg";
+                    messageBox.innerText = "Please fill out all the required fields.";
+                    document.body.appendChild(messageBox);
+                    setTimeout(() => messageBox.remove(), 3000);
+                    return;
+                }
+                
+                // Hide form and show certificate with animation
+                formContainer.classList.remove('scale-100', 'opacity-100');
+                formContainer.classList.add('scale-0', 'opacity-0');
+
+                setTimeout(() => {
+                    formContainer.style.display = 'none';
+                    certificateContainer.style.display = 'block';
+                    certificateContainer.classList.remove('scale-0', 'opacity-0');
+                    certificateContainer.classList.add('scale-100', 'opacity-100');
+                    generateCertificate(userName);
+                }, 500); // Wait for the form to hide
+            });
+
+            const generateCertificate = (name) => {
+                const canvas = certificateCanvas;
+                const ctx = canvas.getContext('2d');
+                
+                // User's provided certificate image file path
+                const backgroundImageUrl = "green india certificate.png"; // Ensure this file is in the same directory
+
+                const width = 1200;
+                const height = 800;
+                canvas.width = width;
+                canvas.height = height;
+
+                const backgroundImage = new Image();
+                backgroundImage.src = backgroundImageUrl;
+                
+                backgroundImage.onload = () => {
+                    ctx.drawImage(backgroundImage, 0, 0, width, height);
+                    
+                    ctx.textAlign = 'center';
+                    // Certificate par sirf user ka naam likhna hai
+                    ctx.font = '72px "Dancing Script", cursive';
+                    ctx.fillStyle = '#ff9922';
+                    ctx.fillText(name, width / 2, height * 0.54);
+                };
+
+                backgroundImage.onerror = () => {
+                    // Fallback agar image load na ho paye
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#064e3b';
+                    ctx.font = 'bold 64px Playfair Display';
+                    ctx.fillText('GREEN INDIA', width / 2, 100);
+                    ctx.fillStyle = '#10b981';
+                    ctx.font = 'bold 36px Inter';
+                    ctx.fillText('CERTIFICATE OF APPRECIATION', width / 2, 150);
+                    ctx.fillStyle = '#4b5563';
+                    ctx.font = '24px Inter';
+                    ctx.fillText('is proudly presented to:', width / 2, 250);
+                    ctx.fillStyle = '#065f46';
+                    ctx.font = '72px "Dancing Script", cursive';
+                    ctx.fillText(name, width / 2, 350);
+                };
+            };
+
+            downloadBtn.addEventListener('click', () => {
+                const userName = nameInput.value;
+                const image = certificateCanvas.toDataURL("image/png").replace("image/png", "image/octet-stream");
+                const link = document.createElement('a');
+                link.download = `${userName.replace(/\s+/g, '_')}_Green_India_Certificate.png`;
+                link.href = image;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+
+            backBtn.addEventListener('click', () => {
+                certificateContainer.classList.remove('scale-100', 'opacity-100');
+                certificateContainer.classList.add('scale-0', 'opacity-0');
+                setTimeout(() => {
+                    certificateContainer.style.display = 'none';
+                    formContainer.style.display = 'block';
+                    formContainer.classList.remove('scale-0', 'opacity-0');
+                    formContainer.classList.add('scale-100', 'opacity-100');
+                }, 500);
+            });
+            
+            // Initial language update
+            updateLanguage(languageSelect.value);
+        });
+    </script>
+</body>
+</html>
